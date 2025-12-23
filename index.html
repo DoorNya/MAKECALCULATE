@@ -1,0 +1,81 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "c6HLukAAHWOX",
+        "outputId": "e2aedd27-6592-4f15-8199-a30230fade02"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Введіть числа через кому (наприклад: -5, 9, 0, -32, 45, 39): 5\n",
+            "Введіть число для пошуку: 3\n",
+            "\n",
+            "Шукаємо число 3 у відсортованому масиві: [5]\n",
+            "Крок 1: перевіряємо індекс 0 (значення 5)\n",
+            "--- Результат: Числа 3 немає в списку. ---\n"
+          ]
+        }
+      ],
+      "source": [
+        "def binary_search(arr, target):\n",
+        "    low = 0\n",
+        "    high = len(arr) - 1\n",
+        "    step = 1\n",
+        "\n",
+        "    print(f\"\\nШукаємо число {target} у відсортованому масиві: {arr}\")\n",
+        "\n",
+        "    while low <= high:\n",
+        "        mid = (low + high) // 2\n",
+        "        guess = arr[mid]\n",
+        "\n",
+        "        print(f\"Крок {step}: перевіряємо індекс {mid} (значення {guess})\")\n",
+        "\n",
+        "        if guess == target:\n",
+        "            print(f\"--- Результат: Число {target} знайдено на позиції {mid}! ---\")\n",
+        "            return mid\n",
+        "        if guess > target:\n",
+        "            high = mid - 1\n",
+        "        else:\n",
+        "            low = mid + 1\n",
+        "        step += 1\n",
+        "\n",
+        "    print(f\"--- Результат: Числа {target} немає в списку. ---\")\n",
+        "    return None\n",
+        "\n",
+        "# Введення даних\n",
+        "try:\n",
+        "    input_str = input(\"Введіть числа через кому (наприклад: -5, 9, 0, -32, 45, 39): \")\n",
+        "    # Перетворюємо рядок у список цілих чисел та сортуємо його\n",
+        "    data = sorted([int(x.strip()) for x in input_str.split(',')])\n",
+        "\n",
+        "    target_num = int(input(\"Введіть число для пошуку: \"))\n",
+        "\n",
+        "    binary_search(data, target_num)\n",
+        "except ValueError:\n",
+        "    print(\"Помилка: будь ласка, вводьте тільки числа через кому.\")"
+      ]
+    }
+  ]
+}
